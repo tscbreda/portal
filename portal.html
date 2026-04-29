@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TSC Breda Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+    }
+
+    /* ─── LOGIN ─────────────────────────────────────────────── */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f0f9fc 0%, #e4f2f7 100%);
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 48px 40px 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 6px 32px rgba(18,148,179,0.13);
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .login-logo-icon {
+      width: 60px;
+      height: 60px;
+      background: #1294b3;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(18,148,179,0.3);
+    }
+
+    .login-logo-icon span {
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .login-logo h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.3px;
+    }
+
+    .login-logo p {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      background: #fafafa;
+    }
+
+    .form-group input:focus {
+      border-color: #1294b3;
+      box-shadow: 0 0 0 3px rgba(18,148,179,0.12);
+      background: #fff;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1294b3;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.18s, transform 0.1s;
+      letter-spacing: 0.1px;
+    }
+
+    .login-btn:hover { background: #0f7d9a; }
+    .login-btn:active { transform: scale(0.99); }
+
+    .login-error {
+      color: #ef4444;
+      font-size: 13px;
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+      background: #fef2f2;
+      padding: 8px 12px;
+      border-radius: 7px;
+    }
+
+    /* ─── PORTAL ─────────────────────────────────────────────── */
+    #portal-screen {
+      display: none;
+      min-height: 100vh;
+      background: #f8fafc;
+    }
+
+    /* Top nav */
+    .topnav {
+      background: #fff;
+      border-bottom: 1px solid #e8f4f8;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: #1294b3;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon span {
+      color: #fff;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .nav-logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .nav-logo-text em {
+      font-style: normal;
+      color: #1294b3;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-icon-btn:hover { background: #f3f4f6; color: #1a1a2e; }
+
+    .user-avatar-wrap {
+      position: relative;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      background: #1294b3;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+
+    .user-avatar:hover { opacity: 0.88; }
+
+    .user-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 11px;
+      padding: 5px;
+      min-width: 170px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 200;
+    }
+
+    .user-dropdown.open { display: block; }
+
+    .dropdown-meta {
+      padding: 8px 12px 4px;
+    }
+
+    .dropdown-meta .d-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .dropdown-meta .d-role {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 1px;
+      text-transform: capitalize;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: #f3f4f6;
+      margin: 5px 0;
+    }
+
+    .dropdown-item {
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #374151;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.12s;
+    }
+
+    .dropdown-item:hover { background: #f3f4f6; }
+    .dropdown-item.danger { color: #ef4444; }
+    .dropdown-item.danger:hover { background: #fef2f2; }
+
+    /* Main content */
+    .portal-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 52px 28px 64px;
+    }
+
+    .portal-header {
+      margin-bottom: 40px;
+    }
+
+    .portal-header h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+
+    .portal-header p {
+      font-size: 15px;
+      color: #6b7280;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #b0bec5;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      margin-top: 36px;
+    }
+
+    .section-label:first-of-type { margin-top: 0; }
+
+    /* Tool grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Tool card */
+    .tool-card {
+      background: #fff;
+      border: 1.5px solid #e8f4f8;
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(18,148,179,0.13);
+      border-color: #9dd3e4;
+    }
+
+    .tool-card.disabled {
+      opacity: 0.62;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .tool-card.disabled:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: #e8f4f8;
+    }
+
+    .tool-icon-wrap {
+      width: 54px;
+      height: 54px;
+      background: #e8f4f8;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .tool-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      color: #1294b3;
+    }
+
+    .tool-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+      letter-spacing: -0.1px;
+    }
+
+    .tool-card p {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.55;
+    }
+
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 4px 10px;
+      background: #fef9ee;
+      color: #a16207;
+      border: 1px solid #fde68a;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .coming-soon-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: #f59e0b;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ─── FINANCE MODAL ──────────────────────────────────────── */
+    #finance-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10,20,30,0.45);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    #finance-modal.open { display: flex; }
+
+    .modal-panel {
+      background: #fff;
+      width: 100%;
+      max-width: 960px;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 60px rgba(0,0,0,0.2);
+    }
+
+    @media (min-width: 980px) {
+      .modal-panel {
+        margin: 24px auto;
+        height: calc(100vh - 48px);
+        border-radius: 16px;
+      }
+    }
+
+    .modal-header {
+      padding: 20px 28px;
+      border-bottom: 1.5px solid #e8f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .modal-header-text h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .modal-header-text p {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .modal-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover { background: #f3f4f6; border-color: #d1d5db; }
+
+    .modal-body { padding: 28px; flex: 1; }
+
+    /* Finance input section */
+    .finance-input-section {
+      background: #f8fafc;
+      border: 1.5px solid #e8f4f8;
+      border-radius: 12px;
+      padding: 22px 24px 24px;
+      margin-bottom: 28px;
+    }
+
+    .finance-input-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 16px;
+    }
+
+    .finance-form-row {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .finance-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 5px;
+      letter-spacing: 0.02em;
+    }
+
+    .finance-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .finance-field input:focus {
+      border-color: #1294b3;
+      box-shadow: 0 0 0 3px rgba(18,148,179,0.09);
+    }
+
+    .finance-add-btn {
+      padding: 9px 20px;
+      background: #1294b3;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s;
+      height: 38px;
+    }
+
+    .finance-add-btn:hover { background: #0f7d9a; }
+
+    /* Filter */
+    .finance-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .finance-filter-row label {
+      font-size: 13px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    .finance-filter-row input {
+      padding: 8px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+      width: 220px;
+      background: #fff;
+      transition: border-color 0.18s;
+    }
+
+    .finance-filter-row input:focus { border-color: #1294b3; }
+
+    /* Table */
+    .finance-table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1.5px solid #e8f4f8;
+    }
+
+    .finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .finance-table th {
+      background: #f0f9fc;
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1.5px solid #e8f4f8;
+      white-space: nowrap;
+    }
+
+    .finance-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f0f9fc;
+      color: #374151;
+      vertical-align: middle;
+    }
+
+    .finance-table tbody tr:last-child td { border-bottom: none; }
+    .finance-table tbody tr:hover td { background: #f8fafc; }
+
+    .finance-table tfoot td {
+      padding: 11px 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      border-top: 2px solid #e8f4f8;
+      background: #f0f9fc;
+    }
+
+    .opbrengst-value {
+      color: #0f7d9a;
+      font-weight: 600;
+    }
+
+    .delete-row-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d1d5db;
+      padding: 4px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .delete-row-btn:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .finance-empty {
+      padding: 48px 20px;
+      text-align: center;
+      color: #b0bec5;
+      font-size: 13.5px;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .tools-grid { grid-template-columns: 1fr; }
+
+      .portal-header h2 { font-size: 22px; }
+      .portal-main { padding: 32px 16px 48px; }
+      .topnav { padding: 0 16px; }
+
+      .login-card { padding: 36px 24px 32px; border-radius: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; box-shadow: none; }
+
+      .finance-form-row { grid-template-columns: 1fr 1fr; }
+      .finance-form-row .finance-add-btn { grid-column: span 2; }
+
+      .modal-panel { border-radius: 0; height: 100vh; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon"><span>Σ</span></div>
+        <h1>TSC Breda</h1>
+        <p>The Sales Company Breda</p>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">E-mailadres</label>
+          <input type="email" id="email" placeholder="naam@tsc.nl" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Wachtwoord</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="login-btn">Inloggen</button>
+        <div class="login-error" id="login-error">Ongeldig e-mailadres of wachtwoord.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PORTAL DASHBOARD ═══════════════ -->
+  <div id="portal-screen">
+
+    <!-- Top nav -->
+    <nav class="topnav">
+      <div class="nav-logo">
+        <div class="nav-logo-icon"><span>Σ</span></div>
+        <span class="nav-logo-text">TSC <em>Breda</em></span>
+      </div>
+      <div class="nav-right">
+        <button class="nav-icon-btn" title="Instellingen" aria-label="Instellingen">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <div class="user-avatar-wrap">
+          <div class="user-avatar" id="user-avatar" onclick="toggleDropdown(event)" role="button" tabindex="0" aria-label="Gebruikersmenu">
+            <span id="avatar-initials">?</span>
+          </div>
+          <div class="user-dropdown" id="user-dropdown" role="menu">
+            <div class="dropdown-meta">
+              <div class="d-name" id="dropdown-name"></div>
+              <div class="d-role" id="dropdown-role"></div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item danger" onclick="handleLogout()" role="menuitem">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              Uitloggen
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="portal-main">
+      <div class="portal-header">
+        <h2 id="welcome-heading">Welkom bij TSC Breda</h2>
+        <p>Kies een tool om te starten</p>
+      </div>
+
+      <div class="section-label">Jouw Tools</div>
+      <div class="tools-grid">
+
+        <!-- 1. Recruitment -->
+        <a class="tool-card" href="https://portal.thesalescompanybreda.com/" target="_blank" rel="noopener noreferrer">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Recruitment</h3>
+          <p>Bekijk je leads &amp; verdiensten</p>
+        </a>
+
+        <!-- 2. Planning (disabled) -->
+        <div class="tool-card disabled" aria-disabled="true">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <line x1="8" y1="14" x2="8" y2="14"/>
+              <line x1="12" y1="14" x2="12" y2="14"/>
+              <line x1="16" y1="14" x2="16" y2="14"/>
+            </svg>
+          </div>
+          <h3>Planning</h3>
+          <p>Plan je werkdagen voor komende week</p>
+          <span class="coming-soon-badge">Binnenkort beschikbaar</span>
+        </div>
+
+        <!-- 3. Scores (disabled) -->
+        <div class="tool-card disabled" aria-disabled="true">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+              <line x1="2" y1="20" x2="22" y2="20"/>
+            </svg>
+          </div>
+          <h3>Scores</h3>
+          <p>Bekijk jouw scores en prestaties</p>
+          <span class="coming-soon-badge">Binnenkort beschikbaar</span>
+        </div>
+
+        <!-- 4. Backstage -->
+        <a class="tool-card" href="https://backstage.the-salescompany.nl/" target="_blank" rel="noopener noreferrer">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+              <polygon points="10 8 16 11 10 14 10 8"/>
+            </svg>
+          </div>
+          <h3>Backstage</h3>
+          <p>Bekijk je sales en verdiensten</p>
+        </a>
+
+        <!-- 5. Field Coins -->
+        <a class="tool-card" href="https://fieldcoins.app/wp-login.php?action=lostpassword" target="_blank" rel="noopener noreferrer">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v2"/>
+              <path d="M12 16v2"/>
+              <path d="M9.17 9.17A3 3 0 0 1 12 8a3 3 0 0 1 0 6 3 3 0 0 0 0 6 3 3 0 0 0 2.83-2"/>
+            </svg>
+          </div>
+          <h3>Field Coins</h3>
+          <p>Claim prijzen met jouw Field Coins</p>
+        </a>
+
+        <!-- 6. Brain Changers -->
+        <a class="tool-card" href="https://trainingen.thebrainchangers.nl/users/sign_in" target="_blank" rel="noopener noreferrer">
+          <div class="tool-icon-wrap">
+            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/>
+            </svg>
+          </div>
+          <h3>Brain Changers</h3>
+          <p>Verbreed je saleskennis</p>
+        </a>
+
+      </div>
+
+      <!-- Manager-only section -->
+      <div id="manager-section" style="display:none;">
+        <div class="section-label">Manager Tools</div>
+        <div class="tools-grid">
+
+          <!-- 7. Finance -->
+          <div class="tool-card" onclick="openFinanceModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFinanceModal()">
+            <div class="tool-icon-wrap">
+              <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h3>Finance</h3>
+            <p>Bekijk de opbrengst per medewerker</p>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════ FINANCE MODAL ═══════════════ -->
+  <div id="finance-modal" role="dialog" aria-modal="true" aria-labelledby="finance-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <h2 id="finance-modal-title">Finance — ROI Dashboard</h2>
+          <p>Opbrengst per medewerker · €14,75 per netto donateur/maand</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeFinanceModal()" aria-label="Sluiten">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Input form -->
+        <div class="finance-input-section">
+          <h3>Nieuwe invoer toevoegen</h3>
+          <div class="finance-form-row">
+            <div class="finance-field">
+              <label for="f-naam">Medewerker naam</label>
+              <input type="text" id="f-naam" placeholder="Bijv. Boris" autocomplete="off">
+            </div>
+            <div class="finance-field">
+              <label for="f-datum">Datum</label>
+              <input type="date" id="f-datum">
+            </div>
+            <div class="finance-field">
+              <label for="f-netto">Netto donateurs</label>
+              <input type="number" id="f-netto" placeholder="0" min="0">
+            </div>
+            <div class="finance-field">
+              <label for="f-bruto">Bruto contacten</label>
+              <input type="number" id="f-bruto" placeholder="0" min="0">
+            </div>
+            <button class="finance-add-btn" onclick="addFinanceEntry()">+ Toevoegen</button>
+          </div>
+        </div>
+
+        <!-- Filter + table -->
+        <div class="finance-filter-row">
+          <label for="f-filter">Filter op naam:</label>
+          <input type="text" id="f-filter" placeholder="Zoek medewerker..." oninput="renderFinanceTable()" autocomplete="off">
+        </div>
+
+        <div class="finance-table-wrap">
+          <table class="finance-table" role="grid">
+            <thead>
+              <tr>
+                <th>Naam</th>
+                <th>Datum</th>
+                <th>Netto</th>
+                <th>Bruto</th>
+                <th>Conversie %</th>
+                <th>Opbrengst</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="finance-tbody"></tbody>
+            <tfoot id="finance-tfoot"></tfoot>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    // ── Auth ──────────────────────────────────────────────────
+
+    const ACCOUNTS = {
+      'boris@tsc.nl': { password: 'boris123', name: 'Boris', role: 'manager' },
+      'demo@tsc.nl':  { password: 'demo123',  name: 'Demo Gebruiker', role: 'medewerker' }
+    };
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('email').value.toLowerCase().trim();
+      const password = document.getElementById('password').value;
+      const errorEl  = document.getElementById('login-error');
+
+      const account = ACCOUNTS[email];
+      if (account && account.password === password) {
+        localStorage.setItem('tsc_user', JSON.stringify({ name: account.name, role: account.role }));
+        errorEl.style.display = 'none';
+        showPortal();
+      } else {
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function showPortal() {
+      const raw = localStorage.getItem('tsc_user');
+      if (!raw) return;
+      const user = JSON.parse(raw);
+
+      document.getElementById('login-screen').style.display  = 'none';
+      document.getElementById('portal-screen').style.display = 'block';
+
+      const firstName = user.name.split(' ')[0];
+      document.getElementById('welcome-heading').textContent = `Welkom bij TSC Breda, ${firstName}`;
+
+      const initials = user.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('avatar-initials').textContent = initials;
+      document.getElementById('dropdown-name').textContent   = user.name;
+      document.getElementById('dropdown-role').textContent   = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+
+      document.getElementById('manager-section').style.display = user.role === 'manager' ? 'block' : 'none';
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('tsc_user');
+      document.getElementById('portal-screen').style.display = 'none';
+      document.getElementById('login-screen').style.display  = 'flex';
+      document.getElementById('email').value    = '';
+      document.getElementById('password').value = '';
+      closeDropdown();
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    }
+
+    function closeDropdown() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    }
+
+    document.addEventListener('click', function (e) {
+      const wrap = document.querySelector('.user-avatar-wrap');
+      if (wrap && !wrap.contains(e.target)) closeDropdown();
+    });
+
+    // ── Finance modal ─────────────────────────────────────────
+
+    function openFinanceModal() {
+      document.getElementById('finance-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('f-datum').value = today;
+      renderFinanceTable();
+    }
+
+    function closeFinanceModal() {
+      document.getElementById('finance-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('finance-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeFinanceModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFinanceModal();
+    });
+
+    // ── Finance data ──────────────────────────────────────────
+
+    const FINANCE_KEY     = 'tsc_finance_data';
+    const MONTHLY_VALUE   = 14.75;
+
+    function getFinanceData() {
+      try { return JSON.parse(localStorage.getItem(FINANCE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveFinanceData(data) {
+      localStorage.setItem(FINANCE_KEY, JSON.stringify(data));
+    }
+
+    function addFinanceEntry() {
+      const naam  = document.getElementById('f-naam').value.trim();
+      const datum = document.getElementById('f-datum').value;
+      const netto = parseInt(document.getElementById('f-netto').value, 10);
+      const bruto = parseInt(document.getElementById('f-bruto').value, 10);
+
+      if (!naam || !datum || isNaN(netto) || isNaN(bruto) || netto < 0 || bruto < 0) {
+        alert('Vul alle velden correct in.');
+        return;
+      }
+
+      const data = getFinanceData();
+      data.push({ id: Date.now(), naam, datum, netto, bruto });
+      saveFinanceData(data);
+
+      document.getElementById('f-naam').value  = '';
+      document.getElementById('f-netto').value = '';
+      document.getElementById('f-bruto').value = '';
+      document.getElementById('f-naam').focus();
+
+      renderFinanceTable();
+    }
+
+    function deleteFinanceEntry(id) {
+      saveFinanceData(getFinanceData().filter(r => r.id !== id));
+      renderFinanceTable();
+    }
+
+    function fmtEuro(v) {
+      return '€ ' + v.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}-${m}-${y}`;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderFinanceTable() {
+      const filter = (document.getElementById('f-filter')?.value || '').toLowerCase();
+      let data = getFinanceData();
+      if (filter) data = data.filter(r => r.naam.toLowerCase().includes(filter));
+
+      const tbody = document.getElementById('finance-tbody');
+      const tfoot = document.getElementById('finance-tfoot');
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="finance-empty">Geen gegevens gevonden.<br>Voeg een entry toe om te beginnen.</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      let totalNetto = 0, totalBruto = 0, totalOpbrengst = 0;
+
+      tbody.innerHTML = data.map(row => {
+        const conv      = row.bruto > 0 ? ((row.netto / row.bruto) * 100).toFixed(1) : '0.0';
+        const opbrengst = row.netto * MONTHLY_VALUE;
+        totalNetto     += row.netto;
+        totalBruto     += row.bruto;
+        totalOpbrengst += opbrengst;
+
+        return `<tr>
+          <td><strong>${esc(row.naam)}</strong></td>
+          <td>${fmtDate(row.datum)}</td>
+          <td>${row.netto}</td>
+          <td>${row.bruto}</td>
+          <td>${conv}%</td>
+          <td class="opbrengst-value">${fmtEuro(opbrengst)}</td>
+          <td>
+            <button class="delete-row-btn" onclick="deleteFinanceEntry(${row.id})" title="Verwijderen" aria-label="Rij verwijderen">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6M14 11v6"/>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+              </svg>
+            </button>
+          </td>
+        </tr>`;
+      }).join('');
+
+      const totalConv = totalBruto > 0 ? ((totalNetto / totalBruto) * 100).toFixed(1) : '0.0';
+      tfoot.innerHTML = `<tr>
+        <td colspan="2">Totaal <span style="font-weight:400;color:#9ca3af">(${data.length} ${data.length === 1 ? 'entry' : 'entries'})</span></td>
+        <td>${totalNetto}</td>
+        <td>${totalBruto}</td>
+        <td>${totalConv}%</td>
+        <td class="opbrengst-value">${fmtEuro(totalOpbrengst)}</td>
+        <td></td>
+      </tr>`;
+    }
+
+    // ── Init ──────────────────────────────────────────────────
+
+    (function init() {
+      if (localStorage.getItem('tsc_user')) showPortal();
+    })();
+  </script>
+</body>
+</html>

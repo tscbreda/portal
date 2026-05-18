@@ -3,1148 +3,1509 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TSC Breda Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>The Sales Company Breda — Start Vandaag</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-void: #04070A;
+      --bg-deep: #071018;
+      --bg-mid: #0B1A24;
+      --blue: #1091AF;
+      --blue-bright: #19C8ED;
+      --blue-glow: rgba(16,145,175,0.18);
+      --blue-glow-strong: rgba(25,200,237,0.35);
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-highlight: rgba(255,255,255,0.12);
+      --white: #FFFFFF;
+      --muted: rgba(255,255,255,0.5);
+      --subtle: rgba(255,255,255,0.25);
+      --font: 'Inter Tight', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #ffffff;
-      color: #1a1a2e;
+      font-family: var(--font);
+      background: var(--bg-void);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ─── LOGIN ─────────────────────────────────────────────── */
-    #login-screen {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: linear-gradient(145deg, #f0f9fc 0%, #e4f2f7 100%);
+    /* ─── WORD ANIMATION ─── */
+    .word {
+      opacity: 0;
+      transform: translateY(16px) skewY(1.2deg);
+      display: inline-block;
+      transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--wi, 0) * 120ms);
+    }
+    h1.animated .word,
+    h2.animated .word,
+    h3.animated .word,
+    .animate-words.animated .word {
+      opacity: 1;
+      transform: none;
     }
 
-    .login-card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 48px 40px 40px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 6px 32px rgba(18,148,179,0.13);
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+      transition-delay: calc(var(--i, 0) * 80ms);
     }
+    .reveal.visible { opacity: 1; transform: none; }
 
-    .login-logo {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .login-logo-icon {
-      width: 60px;
-      height: 60px;
-      background: #1294b3;
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(18,148,179,0.3);
-    }
-
-    .login-logo-icon span {
-      color: #fff;
-      font-size: 30px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .login-logo h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1a1a2e;
-      letter-spacing: -0.3px;
-    }
-
-    .login-logo p {
-      font-size: 13px;
-      color: #9ca3af;
-      margin-top: 3px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 9px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      color: #1a1a2e;
-      outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s;
-      background: #fafafa;
-    }
-
-    .form-group input:focus {
-      border-color: #1294b3;
-      box-shadow: 0 0 0 3px rgba(18,148,179,0.12);
-      background: #fff;
-    }
-
-    .login-btn {
-      width: 100%;
-      padding: 13px;
-      background: #1294b3;
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: background 0.18s, transform 0.1s;
-      letter-spacing: 0.1px;
-    }
-
-    .login-btn:hover { background: #0f7d9a; }
-    .login-btn:active { transform: scale(0.99); }
-
-    .login-error {
-      color: #ef4444;
-      font-size: 13px;
-      margin-top: 12px;
-      text-align: center;
-      display: none;
-      background: #fef2f2;
-      padding: 8px 12px;
-      border-radius: 7px;
-    }
-
-    /* ─── PORTAL ─────────────────────────────────────────────── */
-    #portal-screen {
-      display: none;
-      min-height: 100vh;
-      background: #f8fafc;
-    }
-
-    /* Top nav */
-    .topnav {
-      background: #fff;
-      border-bottom: 1px solid #e8f4f8;
-      padding: 0 28px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .nav-logo-icon {
-      width: 36px;
-      height: 36px;
-      background: #1294b3;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .nav-logo-icon span {
-      color: #fff;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .nav-logo-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1a1a2e;
-    }
-
-    .nav-logo-text em {
-      font-style: normal;
-      color: #1294b3;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-icon-btn:hover { background: #f3f4f6; color: #1a1a2e; }
-
-    .user-avatar-wrap {
-      position: relative;
-    }
-
-    .user-avatar {
-      width: 36px;
-      height: 36px;
-      background: #1294b3;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-      transition: opacity 0.15s;
-    }
-
-    .user-avatar:hover { opacity: 0.88; }
-
-    .user-dropdown {
+    /* ─── PARTICLE CANVAS ─── */
+    .particle-canvas {
       position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 11px;
-      padding: 5px;
-      min-width: 170px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.1);
-      display: none;
-      z-index: 200;
-    }
-
-    .user-dropdown.open { display: block; }
-
-    .dropdown-meta {
-      padding: 8px 12px 4px;
-    }
-
-    .dropdown-meta .d-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1a1a2e;
-    }
-
-    .dropdown-meta .d-role {
-      font-size: 11px;
-      color: #9ca3af;
-      margin-top: 1px;
-      text-transform: capitalize;
-    }
-
-    .dropdown-divider {
-      height: 1px;
-      background: #f3f4f6;
-      margin: 5px 0;
-    }
-
-    .dropdown-item {
-      padding: 8px 12px;
-      font-size: 13px;
-      color: #374151;
-      border-radius: 7px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.12s;
-    }
-
-    .dropdown-item:hover { background: #f3f4f6; }
-    .dropdown-item.danger { color: #ef4444; }
-    .dropdown-item.danger:hover { background: #fef2f2; }
-
-    /* Main content */
-    .portal-main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 52px 28px 64px;
-    }
-
-    .portal-header {
-      margin-bottom: 40px;
-    }
-
-    .portal-header h2 {
-      font-size: 28px;
-      font-weight: 700;
-      color: #1a1a2e;
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
-    }
-
-    .portal-header p {
-      font-size: 15px;
-      color: #6b7280;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: #b0bec5;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 16px;
-      margin-top: 36px;
-    }
-
-    .section-label:first-of-type { margin-top: 0; }
-
-    /* Tool grid */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    /* Tool card */
-    .tool-card {
-      background: #fff;
-      border: 1.5px solid #e8f4f8;
-      border-radius: 14px;
-      padding: 28px 24px 24px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      position: relative;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(18,148,179,0.13);
-      border-color: #9dd3e4;
-    }
-
-    .tool-card.disabled {
-      opacity: 0.62;
-      cursor: default;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       pointer-events: none;
     }
-
-    .tool-card.disabled:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: #e8f4f8;
+    .particle-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .particle-section > *:not(.particle-canvas) {
+      position: relative;
+      z-index: 1;
     }
 
-    .tool-icon-wrap {
-      width: 54px;
-      height: 54px;
-      background: #e8f4f8;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      flex-shrink: 0;
-    }
-
-    .tool-icon-wrap svg {
-      width: 26px;
-      height: 26px;
-      color: #1294b3;
-    }
-
-    .tool-card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      color: #1a1a2e;
-      margin-bottom: 6px;
-      letter-spacing: -0.1px;
-    }
-
-    .tool-card p {
-      font-size: 13px;
-      color: #6b7280;
-      line-height: 1.55;
-    }
-
-    .coming-soon-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 12px;
-      padding: 4px 10px;
-      background: #fef9ee;
-      color: #a16207;
-      border: 1px solid #fde68a;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .coming-soon-badge::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      background: #f59e0b;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    /* ─── FINANCE MODAL ──────────────────────────────────────── */
-    #finance-modal {
-      display: none;
+    /* ─── NAVBAR ─── */
+    .navbar-wrap {
       position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(10,20,30,0.45);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      align-items: flex-start;
-      justify-content: center;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 24px 0;
+      pointer-events: none;
     }
-
-    #finance-modal.open { display: flex; }
-
-    .modal-panel {
-      background: #fff;
-      width: 100%;
-      max-width: 960px;
-      height: 100vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 60px rgba(0,0,0,0.2);
-    }
-
-    @media (min-width: 980px) {
-      .modal-panel {
-        margin: 24px auto;
-        height: calc(100vh - 48px);
-        border-radius: 16px;
-      }
-    }
-
-    .modal-header {
-      padding: 20px 28px;
-      border-bottom: 1.5px solid #e8f4f8;
+    .navbar {
+      max-width: 900px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      background: #fff;
-      z-index: 10;
+      gap: 24px;
+      padding: 14px 24px;
+      border-radius: 100px;
+      background: rgba(4,7,10,0.55);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 1px rgba(16,145,175,0.08), 0 8px 32px rgba(0,0,0,0.4);
+      pointer-events: all;
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
       flex-shrink: 0;
     }
-
-    .modal-header-text h2 {
-      font-size: 19px;
-      font-weight: 700;
-      color: #1a1a2e;
-    }
-
-    .modal-header-text p {
-      font-size: 13px;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
-
-    .modal-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid #e5e7eb;
-      background: #fff;
-      cursor: pointer;
+    .nav-links {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b7280;
-      transition: background 0.15s, border-color 0.15s;
-      flex-shrink: 0;
+      gap: 28px;
+      list-style: none;
     }
-
-    .modal-close-btn:hover { background: #f3f4f6; border-color: #d1d5db; }
-
-    .modal-body { padding: 28px; flex: 1; }
-
-    /* Finance input section */
-    .finance-input-section {
-      background: #f8fafc;
-      border: 1.5px solid #e8f4f8;
-      border-radius: 12px;
-      padding: 22px 24px 24px;
-      margin-bottom: 28px;
-    }
-
-    .finance-input-section h3 {
+    .nav-links a {
       font-size: 14px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 16px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
     }
-
-    .finance-form-row {
-      display: grid;
-      grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    .finance-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #6b7280;
-      margin-bottom: 5px;
-      letter-spacing: 0.02em;
-    }
-
-    .finance-field input {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      color: #1a1a2e;
-      outline: none;
-      background: #fff;
-      transition: border-color 0.18s, box-shadow 0.18s;
-    }
-
-    .finance-field input:focus {
-      border-color: #1294b3;
-      box-shadow: 0 0 0 3px rgba(18,148,179,0.09);
-    }
-
-    .finance-add-btn {
-      padding: 9px 20px;
-      background: #1294b3;
-      color: #fff;
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white);
       border: none;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
+      border-radius: 100px;
+      padding: 8px 22px;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s;
-      height: 38px;
-    }
-
-    .finance-add-btn:hover { background: #0f7d9a; }
-
-    /* Filter */
-    .finance-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .finance-filter-row label {
-      font-size: 13px;
-      color: #6b7280;
-      white-space: nowrap;
-    }
-
-    .finance-filter-row input {
-      padding: 8px 12px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      outline: none;
-      width: 220px;
-      background: #fff;
-      transition: border-color 0.18s;
-    }
-
-    .finance-filter-row input:focus { border-color: #1294b3; }
-
-    /* Table */
-    .finance-table-wrap {
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1.5px solid #e8f4f8;
-    }
-
-    .finance-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .finance-table th {
-      background: #f0f9fc;
-      padding: 11px 14px;
-      text-align: left;
-      font-weight: 600;
-      font-size: 11.5px;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border-bottom: 1.5px solid #e8f4f8;
-      white-space: nowrap;
-    }
-
-    .finance-table td {
-      padding: 11px 14px;
-      border-bottom: 1px solid #f0f9fc;
-      color: #374151;
-      vertical-align: middle;
-    }
-
-    .finance-table tbody tr:last-child td { border-bottom: none; }
-    .finance-table tbody tr:hover td { background: #f8fafc; }
-
-    .finance-table tfoot td {
-      padding: 11px 14px;
       font-weight: 700;
-      color: #1a1a2e;
-      border-top: 2px solid #e8f4f8;
-      background: #f0f9fc;
+      font-family: var(--font);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, box-shadow 0.25s;
+      flex-shrink: 0;
     }
-
-    .opbrengst-value {
-      color: #0f7d9a;
-      font-weight: 600;
+    .nav-cta:hover {
+      background: var(--blue-bright);
+      box-shadow: 0 0 20px var(--blue-glow-strong);
     }
-
-    .delete-row-btn {
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
       background: none;
       border: none;
       cursor: pointer;
-      color: #d1d5db;
       padding: 4px;
-      border-radius: 5px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(4,7,10,0.97);
+      backdrop-filter: blur(24px);
+      z-index: 99;
+      padding: 80px 32px 40px;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 20px;
+    }
+    .mobile-menu .nav-cta {
+      font-size: 16px;
+      padding: 14px 28px;
+      text-align: center;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-bright);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    /* ─── CONTAINER ─── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ════════════════════════════════
+       SECTION 1 — HERO (TYPE A)
+    ════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
-      transition: color 0.15s, background 0.15s;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay-dark {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(4,7,10,0.45) 0%, rgba(4,7,10,0.65) 100%);
+      z-index: 1;
+    }
+    .hero-overlay-blue {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(16,145,175,0.15) 0%, transparent 70%);
+      z-index: 2;
+    }
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #04070A 0%, #071828 100%);
+      z-index: -1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding-left: 8%;
+      padding-top: 100px;
+      max-width: 760px;
+    }
+    .hero h1 {
+      font-size: clamp(56px, 8vw, 96px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 15px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      animation: pulseGlow 2.4s ease infinite;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--blue-bright);
+      box-shadow: 0 0 40px rgba(25,200,237,0.45);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 15px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.06);
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator svg {
+      color: var(--subtle);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16,145,175,0.5); }
+      50% { box-shadow: 0 0 32px 8px rgba(16,145,175,0.15); }
     }
 
-    .delete-row-btn:hover {
-      color: #ef4444;
-      background: #fef2f2;
+    /* ════════════════════════════════
+       SECTION 2 — STATS (TYPE B)
+    ════════════════════════════════ */
+    .section-stats {
+      background: var(--bg-void);
+      position: relative;
+      padding: 80px 0;
+      overflow: hidden;
     }
-
-    .finance-empty {
-      padding: 48px 20px;
+    .section-stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 700px 500px at 0% 100%, rgba(16,145,175,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .stats-grid {
+      display: flex;
+      align-items: stretch;
+    }
+    .stat-block {
+      flex: 1;
       text-align: center;
-      color: #b0bec5;
-      font-size: 13.5px;
+      padding: 32px 24px;
+      position: relative;
+    }
+    .stat-block + .stat-block::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+    .stat-number {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      color: var(--blue-bright);
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
-    /* ─── RESPONSIVE ─────────────────────────────────────────── */
-    @media (max-width: 1024px) and (min-width: 769px) {
-      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    /* ════════════════════════════════
+       SECTION 3 — WAAROM TSC (TYPE C)
+    ════════════════════════════════ */
+    .section-why {
+      padding: 120px 0;
+    }
+    .why-header {
+      margin-bottom: 64px;
+    }
+    .why-header h2 {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+    .why-header .animate-words {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .card-wide { grid-row: span 2; }
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: 36px;
+      border-top: 2px solid var(--blue);
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .glass-card:hover {
+      border-color: rgba(25,200,237,0.3);
+      border-top-color: var(--blue-bright);
+      box-shadow: 0 0 40px rgba(16,145,175,0.12);
+      transform: translateY(-4px);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .card-body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card-wide .card-title { font-size: 24px; }
+    .card-wide .card-body { font-size: 16px; max-width: 380px; }
+
+    /* ════════════════════════════════
+       SECTION 4 — HOE HET WERKT (TYPE D)
+    ════════════════════════════════ */
+    .section-process {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-process::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071828 0%, #0D2535 60%, #071828 100%);
+    }
+    .section-process::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 900px 700px at 50% 50%, rgba(16,145,175,0.12) 0%, transparent 70%);
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    @keyframes breathe {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.05); opacity: 1; }
+    }
+    .section-process > .container { position: relative; z-index: 1; }
+    .process-header { margin-bottom: 80px; }
+    .process-header h2 {
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .steps-wrapper {
+      position: relative;
+      display: flex;
+      gap: 0;
+    }
+    .steps-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--blue), rgba(16,145,175,0.1));
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+    }
+    .step-number {
+      font-size: 56px;
+      font-weight: 800;
+      color: rgba(16,145,175,0.2);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 16px var(--blue-glow-strong);
+      flex-shrink: 0;
+    }
+    .step-below {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
+    /* ════════════════════════════════
+       SECTION 5 — FOTO GRID (TYPE B)
+    ════════════════════════════════ */
+    .section-grid {
+      background: var(--bg-void);
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 700px 500px at 100% 0%, rgba(16,145,175,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .grid-header { margin-bottom: 56px; }
+    .grid-header h2 {
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 220px;
+      gap: 16px;
+    }
+    .photo-cell {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: transform 350ms cubic-bezier(0.16,1,0.3,1), border-color 350ms;
+      cursor: pointer;
+    }
+    .photo-cell:hover {
+      transform: scale(1.025);
+      border-color: rgba(25,200,237,0.25);
+    }
+    .photo-cell:nth-child(1) {
+      grid-row: span 2;
+      background: linear-gradient(160deg, #0B1A24 0%, #0D2B35 60%, rgba(16,145,175,0.25) 100%);
+    }
+    .photo-cell:nth-child(2) { background: linear-gradient(200deg, #071018 0%, #0B1F2A 100%); }
+    .photo-cell:nth-child(3) { background: linear-gradient(120deg, #0D2535 0%, #071018 100%); }
+    .photo-cell:nth-child(4) {
+      grid-row: span 2;
+      background: linear-gradient(180deg, #071828 0%, rgba(16,145,175,0.2) 100%);
+    }
+    .photo-cell:nth-child(5) { background: linear-gradient(220deg, #04070A 0%, #0B1A24 100%); }
+    .photo-cell:nth-child(6) { background: linear-gradient(140deg, #0D2535 0%, #04070A 100%); }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4,7,10,0.85) 0%, transparent 50%);
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ════════════════════════════════
+       SECTION 6 — CARRIÈRE PAD (TYPE C)
+    ════════════════════════════════ */
+    .section-career {
+      padding: 120px 0;
+    }
+    .career-header { margin-bottom: 80px; }
+    .career-header h2 {
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+    .career-header .animate-words {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .timeline-wrap {
+      position: relative;
+    }
+    .timeline-line {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue-bright), rgba(16,145,175,0.1));
+    }
+    .timeline-milestones {
+      display: flex;
+      position: relative;
+      z-index: 1;
+    }
+    .milestone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+    }
+    .milestone-above {
+      padding-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 90px;
+      justify-content: flex-end;
+    }
+    .milestone-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .milestone.active .milestone-title { color: var(--white); }
+    .milestone-salary {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .milestone-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(16,145,175,0.4);
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .milestone.active .milestone-dot {
+      background: var(--blue-bright);
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 24px rgba(25,200,237,0.7);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 24px rgba(25,200,237,0.7); }
+      50% { box-shadow: 0 0 40px rgba(25,200,237,0.9), 0 0 60px rgba(25,200,237,0.3); }
+    }
+    .milestone-below {
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 160px;
+    }
+
+    /* ════════════════════════════════
+       SECTION 7 — GETUIGENISSEN (TYPE D)
+    ════════════════════════════════ */
+    .section-testimonials {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-testimonials::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071828 0%, #0D2535 60%, #071828 100%);
+    }
+    .section-testimonials::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 900px 700px at 50% 50%, rgba(16,145,175,0.12) 0%, transparent 70%);
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    .section-testimonials > .container { position: relative; z-index: 1; }
+    .testimonials-header { margin-bottom: 64px; }
+    .testimonials-header h2 {
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .quote-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .quote-mark {
+      font-size: 96px;
+      font-weight: 800;
+      color: rgba(16,145,175,0.2);
+      line-height: 0.5;
+      height: 40px;
+      display: block;
+    }
+    .quote-text {
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.75;
+    }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .author-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .author-role {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════
+       SECTION 8 — CTA (TYPE D intense)
+    ════════════════════════════════ */
+    .section-cta {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #071828 0%, #0D2535 60%, #071828 100%);
+    }
+    .section-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 1000px 800px at 50% 50%, rgba(16,145,175,0.2) 0%, transparent 65%);
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    .section-cta > .container { position: relative; z-index: 1; }
+    .cta-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-inner h2 {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+    .cta-inner .animate-words {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+    .form-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px;
+      color: var(--white);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-family: var(--font);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(16,145,175,0.15);
+    }
+    .form-submit {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      animation: pulseGlow 2.4s ease infinite;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      background: var(--blue-bright);
+      box-shadow: 0 0 40px rgba(25,200,237,0.45);
+      transform: translateY(-1px);
+    }
+    .privacy-note {
+      font-size: 12px;
+      color: var(--subtle);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-void);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 48px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 6px; }
+    .footer-name { font-size: 18px; font-weight: 800; color: var(--white); }
+    .footer-copy { font-size: 13px; color: var(--subtle); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-social {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-social a {
+      color: var(--muted);
+      transition: color 0.2s;
+      display: flex;
+    }
+    .footer-social a:hover { color: var(--white); }
+
+    /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
-      .tools-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 24px; }
 
-      .portal-header h2 { font-size: 22px; }
-      .portal-main { padding: 32px 16px 48px; }
-      .topnav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .nav-cta.desktop { display: none; }
+      .nav-hamburger { display: flex; }
 
-      .login-card { padding: 36px 24px 32px; border-radius: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; box-shadow: none; }
+      .hero-content { padding-left: 24px; padding-right: 24px; }
+      .hero h1 { font-size: 52px; letter-spacing: -2px; }
+      .hero-sub { font-size: 16px; }
 
-      .finance-form-row { grid-template-columns: 1fr 1fr; }
-      .finance-form-row .finance-add-btn { grid-column: span 2; }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .stat-block + .stat-block::before { display: none; }
+      .stat-block:nth-child(2)::before { display: none; }
+      .stat-block {
+        border: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .stat-block:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.06); }
 
-      .modal-panel { border-radius: 0; height: 100vh; margin: 0; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .card-wide { grid-row: span 1; }
+
+      .steps-wrapper { flex-direction: column; gap: 40px; }
+      .steps-line { display: none; }
+      .step { align-items: flex-start; text-align: left; padding: 0; }
+      .step-dot { display: none; }
+      .step-below { align-items: flex-start; }
+
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-cell:nth-child(1) { grid-row: span 1; }
+      .photo-cell:nth-child(4) { grid-row: span 1; }
+
+      .timeline-milestones { flex-direction: column; gap: 40px; }
+      .timeline-line { display: none; }
+      .milestone { flex-direction: row; gap: 20px; text-align: left; align-items: flex-start; }
+      .milestone-above { flex-direction: row; gap: 12px; min-height: auto; padding-bottom: 0; justify-content: flex-start; align-items: center; }
+      .milestone-below { padding-top: 0; max-width: none; }
+      .milestone-dot { width: 10px; height: 10px; flex-shrink: 0; margin-top: 4px; }
+
+      .quotes-grid { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+      footer { padding: 40px 24px; }
+
+      .navbar-wrap { padding: 16px 16px 0; }
+      .navbar { border-radius: 14px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
-  <div id="login-screen">
-    <div class="login-card">
-      <div class="login-logo">
-        <div class="login-logo-icon"><span>Σ</span></div>
-        <h1>TSC Breda</h1>
-        <p>The Sales Company Breda</p>
-      </div>
-      <form id="login-form" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="email">E-mailadres</label>
-          <input type="email" id="email" placeholder="naam@tsc.nl" autocomplete="email" required>
-        </div>
-        <div class="form-group">
-          <label for="password">Wachtwoord</label>
-          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
-        </div>
-        <button type="submit" class="login-btn">Inloggen</button>
-        <div class="login-error" id="login-error">Ongeldig e-mailadres of wachtwoord.</div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ═══════════════ PORTAL DASHBOARD ═══════════════ -->
-  <div id="portal-screen">
-
-    <!-- Top nav -->
-    <nav class="topnav">
-      <div class="nav-logo">
-        <div class="nav-logo-icon"><span>Σ</span></div>
-        <span class="nav-logo-text">TSC <em>Breda</em></span>
-      </div>
-      <div class="nav-right">
-        <button class="nav-icon-btn" title="Instellingen" aria-label="Instellingen">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
-        <div class="user-avatar-wrap">
-          <div class="user-avatar" id="user-avatar" onclick="toggleDropdown(event)" role="button" tabindex="0" aria-label="Gebruikersmenu">
-            <span id="avatar-initials">?</span>
-          </div>
-          <div class="user-dropdown" id="user-dropdown" role="menu">
-            <div class="dropdown-meta">
-              <div class="d-name" id="dropdown-name"></div>
-              <div class="d-role" id="dropdown-role"></div>
-            </div>
-            <div class="dropdown-divider"></div>
-            <div class="dropdown-item danger" onclick="handleLogout()" role="menuitem">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="16 17 21 12 16 7"/>
-                <line x1="21" y1="12" x2="9" y2="12"/>
-              </svg>
-              Uitloggen
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- ─── NAVBAR ─── -->
+  <div class="navbar-wrap">
+    <nav class="navbar">
+      <div class="nav-logo">TSC</div>
+      <ul class="nav-links">
+        <li><a href="#why">Waarom TSC</a></li>
+        <li><a href="#career">Groeipad</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+      <a href="#solliciteer" class="nav-cta desktop">Solliciteer</a>
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu openen">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
-
-    <!-- Main -->
-    <main class="portal-main">
-      <div class="portal-header">
-        <h2 id="welcome-heading">Welkom bij TSC Breda</h2>
-        <p>Kies een tool om te starten</p>
-      </div>
-
-      <div class="section-label">Jouw Tools</div>
-      <div class="tools-grid">
-
-        <!-- 1. Recruitment -->
-        <a class="tool-card" href="https://portal.thesalescompanybreda.com/" target="_blank" rel="noopener noreferrer">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-          </div>
-          <h3>Recruitment</h3>
-          <p>Bekijk je leads &amp; verdiensten</p>
-        </a>
-
-        <!-- 2. Planning (disabled) -->
-        <div class="tool-card disabled" aria-disabled="true">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-              <line x1="8" y1="14" x2="8" y2="14"/>
-              <line x1="12" y1="14" x2="12" y2="14"/>
-              <line x1="16" y1="14" x2="16" y2="14"/>
-            </svg>
-          </div>
-          <h3>Planning</h3>
-          <p>Plan je werkdagen voor komende week</p>
-          <span class="coming-soon-badge">Binnenkort beschikbaar</span>
-        </div>
-
-        <!-- 3. Scores (disabled) -->
-        <div class="tool-card disabled" aria-disabled="true">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6" y1="20" x2="6" y2="14"/>
-              <line x1="2" y1="20" x2="22" y2="20"/>
-            </svg>
-          </div>
-          <h3>Scores</h3>
-          <p>Bekijk jouw scores en prestaties</p>
-          <span class="coming-soon-badge">Binnenkort beschikbaar</span>
-        </div>
-
-        <!-- 4. Backstage -->
-        <a class="tool-card" href="https://backstage.the-salescompany.nl/" target="_blank" rel="noopener noreferrer">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-              <polygon points="10 8 16 11 10 14 10 8"/>
-            </svg>
-          </div>
-          <h3>Backstage</h3>
-          <p>Bekijk je sales en verdiensten</p>
-        </a>
-
-        <!-- 5. Field Coins -->
-        <a class="tool-card" href="https://fieldcoins.app/wp-login.php?action=lostpassword" target="_blank" rel="noopener noreferrer">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 6v2"/>
-              <path d="M12 16v2"/>
-              <path d="M9.17 9.17A3 3 0 0 1 12 8a3 3 0 0 1 0 6 3 3 0 0 0 0 6 3 3 0 0 0 2.83-2"/>
-            </svg>
-          </div>
-          <h3>Field Coins</h3>
-          <p>Claim prijzen met jouw Field Coins</p>
-        </a>
-
-        <!-- 6. Brain Changers -->
-        <a class="tool-card" href="https://trainingen.thebrainchangers.nl/users/sign_in" target="_blank" rel="noopener noreferrer">
-          <div class="tool-icon-wrap">
-            <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/>
-            </svg>
-          </div>
-          <h3>Brain Changers</h3>
-          <p>Verbreed je saleskennis</p>
-        </a>
-
-      </div>
-
-      <!-- Manager-only section -->
-      <div id="manager-section" style="display:none;">
-        <div class="section-label">Manager Tools</div>
-        <div class="tools-grid">
-
-          <!-- 7. Finance -->
-          <div class="tool-card" onclick="openFinanceModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFinanceModal()">
-            <div class="tool-icon-wrap">
-              <svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <line x1="12" y1="1" x2="12" y2="23"/>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <h3>Finance</h3>
-            <p>Bekijk de opbrengst per medewerker</p>
-          </div>
-
-        </div>
-      </div>
-
-    </main>
   </div>
 
-  <!-- ═══════════════ FINANCE MODAL ═══════════════ -->
-  <div id="finance-modal" role="dialog" aria-modal="true" aria-labelledby="finance-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div class="modal-header-text">
-          <h2 id="finance-modal-title">Finance — ROI Dashboard</h2>
-          <p>Opbrengst per medewerker · €14,75 per netto donateur/maand</p>
-        </div>
-        <button class="modal-close-btn" onclick="closeFinanceModal()" aria-label="Sluiten">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
+  <!-- ─── MOBILE MENU ─── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">×</button>
+    <a href="#why" class="mobile-link">Waarom TSC</a>
+    <a href="#career" class="mobile-link">Groeipad</a>
+    <a href="#team" class="mobile-link">Team</a>
+    <a href="#solliciteer" class="nav-cta">Solliciteer nu →</a>
+  </div>
 
-        <!-- Input form -->
-        <div class="finance-input-section">
-          <h3>Nieuwe invoer toevoegen</h3>
-          <div class="finance-form-row">
-            <div class="finance-field">
-              <label for="f-naam">Medewerker naam</label>
-              <input type="text" id="f-naam" placeholder="Bijv. Boris" autocomplete="off">
-            </div>
-            <div class="finance-field">
-              <label for="f-datum">Datum</label>
-              <input type="date" id="f-datum">
-            </div>
-            <div class="finance-field">
-              <label for="f-netto">Netto donateurs</label>
-              <input type="number" id="f-netto" placeholder="0" min="0">
-            </div>
-            <div class="finance-field">
-              <label for="f-bruto">Bruto contacten</label>
-              <input type="number" id="f-bruto" placeholder="0" min="0">
-            </div>
-            <button class="finance-add-btn" onclick="addFinanceEntry()">+ Toevoegen</button>
-          </div>
-        </div>
+  <!-- ════════════════════════════════
+       SECTION 1 — HERO (TYPE A)
+  ════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-fallback"></div>
+    <!-- VIDEO: vervang src="hero-video.mp4" met jouw eigen video bestand -->
+    <video class="hero-video" autoplay muted loop playsinline src="hero-video.mp4" aria-hidden="true"></video>
+    <div class="hero-overlay-dark"></div>
+    <div class="hero-overlay-blue"></div>
 
-        <!-- Filter + table -->
-        <div class="finance-filter-row">
-          <label for="f-filter">Filter op naam:</label>
-          <input type="text" id="f-filter" placeholder="Zoek medewerker..." oninput="renderFinanceTable()" autocomplete="off">
-        </div>
-
-        <div class="finance-table-wrap">
-          <table class="finance-table" role="grid">
-            <thead>
-              <tr>
-                <th>Naam</th>
-                <th>Datum</th>
-                <th>Netto</th>
-                <th>Bruto</th>
-                <th>Conversie %</th>
-                <th>Opbrengst</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="finance-tbody"></tbody>
-            <tfoot id="finance-tfoot"></tfoot>
-          </table>
-        </div>
-
+    <div class="hero-content">
+      <span class="section-label">Fieldmarketing · Breda</span>
+      <h1>Verdien.<br>Groei.<br>Win.</h1>
+      <p class="hero-sub animate-words">Sluit je aan bij het snelst groeiende sales team van Breda. Werk flexibel, verdien bovengemiddeld, groei sneller dan je denkt.</p>
+      <div class="hero-ctas">
+        <a href="#solliciteer" class="btn-primary">Solliciteer nu →</a>
+        <a href="#team" class="btn-ghost">Bekijk het team</a>
       </div>
     </div>
-  </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 2 — STATS (TYPE B)
+  ════════════════════════════════ -->
+  <section class="section-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-block reveal" style="--i:0">
+          <span class="stat-number"><span class="counter" data-target="50" data-suffix="+">50+</span></span>
+          <span class="stat-label">Sales professionals</span>
+        </div>
+        <div class="stat-block reveal" style="--i:1">
+          <span class="stat-number">Top 3</span>
+          <span class="stat-label">Fieldmarketing NL</span>
+        </div>
+        <div class="stat-block reveal" style="--i:2">
+          <span class="stat-number"><span class="counter" data-target="48" data-suffix="u">48u</span></span>
+          <span class="stat-label">Van sollicitatie naar eerste shift</span>
+        </div>
+        <div class="stat-block reveal" style="--i:3">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Begeleiding vanaf dag 1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 3 — WAAROM TSC (TYPE C)
+  ════════════════════════════════ -->
+  <section class="section-why particle-section" id="why">
+    <canvas class="particle-canvas" data-canvas-id="canvas1"></canvas>
+    <div class="container">
+      <div class="why-header">
+        <span class="section-label">Waarom TSC Breda</span>
+        <h2>Niet zomaar een bijbaan.</h2>
+        <p class="animate-words">Wij bouwen aan échte salescarrières. Jij bepaalt hoe snel je groeit.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="glass-card card-wide reveal" style="--i:0">
+          <svg class="card-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 3L17.5 10L25 11L19.5 16.5L21 24L14 20.5L7 24L8.5 16.5L3 11L10.5 10L14 3Z" stroke="#1091AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="card-title">Verdien wat je waard bent</div>
+            <div class="card-body">Basissalaris plus bonussen. Jij bepaalt je eigen inkomen. Geen plafond.</div>
+          </div>
+        </div>
+        <div class="glass-card reveal" style="--i:1">
+          <svg class="card-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20L10 14L14 18L20 10L24 14" stroke="#1091AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 8H24V12" stroke="#1091AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="card-title">Groei sneller dan je denkt</div>
+            <div class="card-body">Van promotor naar captain in maanden. Niet jaren.</div>
+          </div>
+        </div>
+        <div class="glass-card reveal" style="--i:2">
+          <svg class="card-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="4" stroke="#1091AF" stroke-width="1.5"/>
+            <circle cx="19" cy="10" r="4" stroke="#1091AF" stroke-width="1.5"/>
+            <path d="M4 24C4 20.686 6.686 18 10 18H19C22.314 18 25 20.686 25 24" stroke="#1091AF" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="card-title">Een team dat je nooit vergeet</div>
+            <div class="card-body">Samen de wijk in. Samen vieren. Altijd.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 4 — HOE HET WERKT (TYPE D)
+  ════════════════════════════════ -->
+  <section class="section-process" id="process">
+    <div class="container">
+      <div class="process-header">
+        <span class="section-label">Het Proces</span>
+        <h2>Van sollicitatie naar eerste shift in 48 uur.</h2>
+      </div>
+      <div class="steps-wrapper">
+        <div class="steps-line"></div>
+        <div class="step reveal" style="--i:0">
+          <div class="step-number">01</div>
+          <div class="step-title">Solliciteer</div>
+          <div class="step-desc">2 minuten. Naam, nummer, leeftijd. Geen CV.</div>
+          <div class="step-dot"></div>
+          <div class="step-below"></div>
+        </div>
+        <div class="step reveal" style="--i:1">
+          <div class="step-number">02</div>
+          <div class="step-title">Wij bellen jou</div>
+          <div class="step-desc">Binnen 24 uur. Kort gesprek, geen stress.</div>
+          <div class="step-dot"></div>
+          <div class="step-below"></div>
+        </div>
+        <div class="step reveal" style="--i:2">
+          <div class="step-number">03</div>
+          <div class="step-title">Start &amp; verdien</div>
+          <div class="step-desc">Training dag 1. Eerste bonus binnen de week.</div>
+          <div class="step-dot"></div>
+          <div class="step-below"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 5 — SFEER FOTO GRID (TYPE B)
+  ════════════════════════════════ -->
+  <section class="section-grid" id="team">
+    <div class="container">
+      <div class="grid-header">
+        <span class="section-label">Een Dag bij TSC</span>
+        <h2>Elke dag anders. Nooit saai.</h2>
+      </div>
+      <div class="photo-grid">
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="In de wijk"> -->
+        <div class="photo-cell reveal" style="--i:0">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">In de wijk</div>
+        </div>
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Na de shift"> -->
+        <div class="photo-cell reveal" style="--i:1">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">Na de shift</div>
+        </div>
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Teamfeest"> -->
+        <div class="photo-cell reveal" style="--i:2">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">Teamfeest</div>
+        </div>
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Training"> -->
+        <div class="photo-cell reveal" style="--i:3">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">Training</div>
+        </div>
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Op pad"> -->
+        <div class="photo-cell reveal" style="--i:4">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">Op pad</div>
+        </div>
+        <!-- REPLACE WITH: <img src="your-photo.jpg" alt="Resultaten vieren"> -->
+        <div class="photo-cell reveal" style="--i:5">
+          <div class="photo-overlay"></div>
+          <div class="photo-caption">Resultaten vieren</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 6 — CARRIÈRE PAD (TYPE C)
+  ════════════════════════════════ -->
+  <section class="section-career particle-section" id="career">
+    <canvas class="particle-canvas" data-canvas-id="canvas2"></canvas>
+    <div class="container">
+      <div class="career-header">
+        <span class="section-label">Groeipad</span>
+        <h2>Jij bepaalt hoe snel je groeit.</h2>
+        <p class="animate-words">De meeste captains startten als promotor. Zonder ervaring.</p>
+      </div>
+      <div class="timeline-wrap">
+        <div class="timeline-line"></div>
+        <div class="timeline-milestones">
+          <div class="milestone active reveal" style="--i:0">
+            <div class="milestone-above">
+              <div class="milestone-title">Promotor</div>
+              <div class="milestone-salary">€1.200–€1.800/mnd</div>
+            </div>
+            <div class="milestone-dot"></div>
+            <div class="milestone-below">Dag 1. Geen ervaring nodig.</div>
+          </div>
+          <div class="milestone reveal" style="--i:1">
+            <div class="milestone-above">
+              <div class="milestone-title">Senior Promotor</div>
+              <div class="milestone-salary">€1.800–€2.500/mnd</div>
+            </div>
+            <div class="milestone-dot"></div>
+            <div class="milestone-below">Na 1–3 maanden.</div>
+          </div>
+          <div class="milestone reveal" style="--i:2">
+            <div class="milestone-above">
+              <div class="milestone-title">Captain</div>
+              <div class="milestone-salary">€2.500–€3.800/mnd</div>
+            </div>
+            <div class="milestone-dot"></div>
+            <div class="milestone-below">Jij leidt je eigen team.</div>
+          </div>
+          <div class="milestone reveal" style="--i:3">
+            <div class="milestone-above">
+              <div class="milestone-title">Franchisenemer</div>
+              <div class="milestone-salary">€4.500+/mnd</div>
+            </div>
+            <div class="milestone-dot"></div>
+            <div class="milestone-below">Jouw eigen vestiging.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 7 — GETUIGENISSEN (TYPE D)
+  ════════════════════════════════ -->
+  <section class="section-testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <h2>Wat zeggen onze mensen?</h2>
+      </div>
+      <div class="quotes-grid">
+        <div class="quote-card reveal" style="--i:0">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Ik begon zonder enige saleservaring. Drie maanden later was ik captain. Het tempo is hoog, maar je groeit sneller dan je ooit had verwacht.</p>
+          <div class="quote-author">
+            <div class="author-dot"></div>
+            <div>
+              <div class="author-name">Daan V., 21</div>
+              <div class="author-role">Captain, 7 maanden bij TSC</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-card reveal" style="--i:1">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Het team hier is anders. Niet alleen collega's — je gaat samen de wijk in, viert samen, en pusht elkaar elke dag opnieuw.</p>
+          <div class="quote-author">
+            <div class="author-dot"></div>
+            <div>
+              <div class="author-name">Yasmine K., 23</div>
+              <div class="author-role">Senior Promotor, 4 maanden bij TSC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SECTION 8 — SOLLICITEER CTA (TYPE D intense)
+  ════════════════════════════════ -->
+  <section class="section-cta" id="solliciteer">
+    <div class="container">
+      <div class="cta-inner">
+        <span class="section-label">Start Vandaag</span>
+        <h2>Klaar om te beginnen?</h2>
+        <p class="animate-words">Vul je gegevens in. Wij bellen je binnen 24 uur.</p>
+        <div class="form-panel reveal" style="--i:0">
+          <input class="form-input" type="text" placeholder="Naam" autocomplete="given-name" />
+          <input class="form-input" type="tel" placeholder="Telefoonnummer" autocomplete="tel" />
+          <input class="form-input" type="number" placeholder="Leeftijd" min="16" max="35" />
+          <button class="form-submit" type="submit">Solliciteer nu →</button>
+          <p class="privacy-note">Jouw gegevens worden nooit gedeeld met derden.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-name">TSC Breda</div>
+        <div class="footer-copy">© 2025 The Sales Company Breda</div>
+      </div>
+      <nav class="footer-links">
+        <a href="#why">Waarom TSC</a>
+        <a href="#career">Groeipad</a>
+        <a href="#team">Team</a>
+        <a href="#solliciteer">Solliciteren</a>
+      </nav>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    'use strict';
+    /* ─── PARTICLE CANVAS ─── */
+    function initParticleCanvas(canvas) {
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [];
+      const isMobile = window.innerWidth < 768;
+      const COUNT = isMobile ? 60 : 120;
 
-    // ── Auth ──────────────────────────────────────────────────
-
-    const ACCOUNTS = {
-      'boris@tsc.nl': { password: 'boris123', name: 'Boris', role: 'manager' },
-      'demo@tsc.nl':  { password: 'demo123',  name: 'Demo Gebruiker', role: 'medewerker' }
-    };
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email    = document.getElementById('email').value.toLowerCase().trim();
-      const password = document.getElementById('password').value;
-      const errorEl  = document.getElementById('login-error');
-
-      const account = ACCOUNTS[email];
-      if (account && account.password === password) {
-        localStorage.setItem('tsc_user', JSON.stringify({ name: account.name, role: account.role }));
-        errorEl.style.display = 'none';
-        showPortal();
-      } else {
-        errorEl.style.display = 'block';
+      function resize() {
+        W = canvas.width = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
       }
+
+      function Particle() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
+        this.r = 1.5 + Math.random() * 2.5;
+        this.phase = Math.random() * Math.PI * 2;
+        this.speed = 0.008 + Math.random() * 0.012;
+        this.baseAlpha = 0.1 + Math.random() * 0.35;
+        this.color = Math.random() > 0.5 ? '16,145,175' : '25,200,237';
+      }
+
+      Particle.prototype.update = function(t) {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0) this.x = W;
+        if (this.x > W) this.x = 0;
+        if (this.y < 0) this.y = H;
+        if (this.y > H) this.y = 0;
+        this.alpha = this.baseAlpha * (0.6 + 0.4 * Math.sin(t * this.speed + this.phase));
+      };
+
+      for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+
+      let t = 0;
+      let animId;
+      function draw() {
+        ctx.fillStyle = 'rgb(7,16,24)';
+        ctx.fillRect(0, 0, W, H);
+        t++;
+        particles.forEach(p => p.update(t));
+
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(16,145,175,${(1 - dist / 140) * 0.1})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+          ctx.fill();
+        });
+
+        animId = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        particles = [];
+        const mobile = window.innerWidth < 768;
+        const count = mobile ? 60 : 120;
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+      });
+
+      resize();
+      draw();
     }
 
-    function showPortal() {
-      const raw = localStorage.getItem('tsc_user');
-      if (!raw) return;
-      const user = JSON.parse(raw);
+    document.querySelectorAll('.particle-canvas').forEach(c => initParticleCanvas(c));
 
-      document.getElementById('login-screen').style.display  = 'none';
-      document.getElementById('portal-screen').style.display = 'block';
+    /* ─── WORD ANIMATION ─── */
+    function initWordAnimations() {
+      document.querySelectorAll('h1, h2, h3, .animate-words').forEach(el => {
+        if (el.dataset.split) return;
+        el.dataset.split = 'true';
+        const html = el.innerHTML;
+        const parts = html.split(/(<br\s*\/?>)/gi);
+        el.innerHTML = parts.map(part => {
+          if (/^<br/i.test(part)) return part;
+          return part.split(' ').filter(w => w).map((word, i) =>
+            `<span class="word" style="--wi:${i}">${word}</span>`
+          ).join(' ');
+        }).join('');
+      });
 
-      const firstName = user.name.split(' ')[0];
-      document.getElementById('welcome-heading').textContent = `Welkom bij TSC Breda, ${firstName}`;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
 
-      const initials = user.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
-      document.getElementById('avatar-initials').textContent = initials;
-      document.getElementById('dropdown-name').textContent   = user.name;
-      document.getElementById('dropdown-role').textContent   = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+      document.querySelectorAll('h1, h2, h3, .animate-words').forEach(el => {
+        observer.observe(el);
+      });
 
-      document.getElementById('manager-section').style.display = user.role === 'manager' ? 'block' : 'none';
+      const heroH1 = document.querySelector('.hero h1');
+      if (heroH1) setTimeout(() => heroH1.classList.add('animated'), 200);
+
+      const heroSub = document.querySelector('.hero .animate-words');
+      if (heroSub) setTimeout(() => heroSub.classList.add('animated'), 800);
     }
 
-    function handleLogout() {
-      localStorage.removeItem('tsc_user');
-      document.getElementById('portal-screen').style.display = 'none';
-      document.getElementById('login-screen').style.display  = 'flex';
-      document.getElementById('email').value    = '';
-      document.getElementById('password').value = '';
-      closeDropdown();
+    /* ─── SCROLL REVEAL ─── */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    /* ─── COUNTER ANIMATION ─── */
+    function animateCounter(el, target, duration) {
+      duration = duration || 1400;
+      const suffix = el.dataset.suffix || '';
+      const start = performance.now();
+      function update(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 4);
+        const current = Math.round(ease * target);
+        el.textContent = current + suffix;
+        if (t < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
     }
 
-    function toggleDropdown(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    }
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target, +e.target.dataset.target);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
 
-    function closeDropdown() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    }
+    /* ─── MOBILE MENU ─── */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
 
-    document.addEventListener('click', function (e) {
-      const wrap = document.querySelector('.user-avatar-wrap');
-      if (wrap && !wrap.contains(e.target)) closeDropdown();
-    });
-
-    // ── Finance modal ─────────────────────────────────────────
-
-    function openFinanceModal() {
-      document.getElementById('finance-modal').classList.add('open');
+    hamburgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
       document.body.style.overflow = 'hidden';
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('f-datum').value = today;
-      renderFinanceTable();
-    }
+    });
 
-    function closeFinanceModal() {
-      document.getElementById('finance-modal').classList.remove('open');
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
       document.body.style.overflow = '';
-    }
-
-    document.getElementById('finance-modal').addEventListener('click', function (e) {
-      if (e.target === this) closeFinanceModal();
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeFinanceModal();
+    document.querySelectorAll('.mobile-link, .mobile-menu .nav-cta').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
     });
 
-    // ── Finance data ──────────────────────────────────────────
+    /* ─── INIT ON DOM READY ─── */
+    document.addEventListener('DOMContentLoaded', () => {
+      initWordAnimations();
 
-    const FINANCE_KEY     = 'tsc_finance_data';
-    const MONTHLY_VALUE   = 14.75;
-
-    function getFinanceData() {
-      try { return JSON.parse(localStorage.getItem(FINANCE_KEY)) || []; }
-      catch { return []; }
-    }
-
-    function saveFinanceData(data) {
-      localStorage.setItem(FINANCE_KEY, JSON.stringify(data));
-    }
-
-    function addFinanceEntry() {
-      const naam  = document.getElementById('f-naam').value.trim();
-      const datum = document.getElementById('f-datum').value;
-      const netto = parseInt(document.getElementById('f-netto').value, 10);
-      const bruto = parseInt(document.getElementById('f-bruto').value, 10);
-
-      if (!naam || !datum || isNaN(netto) || isNaN(bruto) || netto < 0 || bruto < 0) {
-        alert('Vul alle velden correct in.');
-        return;
-      }
-
-      const data = getFinanceData();
-      data.push({ id: Date.now(), naam, datum, netto, bruto });
-      saveFinanceData(data);
-
-      document.getElementById('f-naam').value  = '';
-      document.getElementById('f-netto').value = '';
-      document.getElementById('f-bruto').value = '';
-      document.getElementById('f-naam').focus();
-
-      renderFinanceTable();
-    }
-
-    function deleteFinanceEntry(id) {
-      saveFinanceData(getFinanceData().filter(r => r.id !== id));
-      renderFinanceTable();
-    }
-
-    function fmtEuro(v) {
-      return '€ ' + v.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return '—';
-      const [y, m, d] = iso.split('-');
-      return `${d}-${m}-${y}`;
-    }
-
-    function esc(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function renderFinanceTable() {
-      const filter = (document.getElementById('f-filter')?.value || '').toLowerCase();
-      let data = getFinanceData();
-      if (filter) data = data.filter(r => r.naam.toLowerCase().includes(filter));
-
-      const tbody = document.getElementById('finance-tbody');
-      const tfoot = document.getElementById('finance-tfoot');
-
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="finance-empty">Geen gegevens gevonden.<br>Voeg een entry toe om te beginnen.</td></tr>`;
-        tfoot.innerHTML = '';
-        return;
-      }
-
-      let totalNetto = 0, totalBruto = 0, totalOpbrengst = 0;
-
-      tbody.innerHTML = data.map(row => {
-        const conv      = row.bruto > 0 ? ((row.netto / row.bruto) * 100).toFixed(1) : '0.0';
-        const opbrengst = row.netto * MONTHLY_VALUE;
-        totalNetto     += row.netto;
-        totalBruto     += row.bruto;
-        totalOpbrengst += opbrengst;
-
-        return `<tr>
-          <td><strong>${esc(row.naam)}</strong></td>
-          <td>${fmtDate(row.datum)}</td>
-          <td>${row.netto}</td>
-          <td>${row.bruto}</td>
-          <td>${conv}%</td>
-          <td class="opbrengst-value">${fmtEuro(opbrengst)}</td>
-          <td>
-            <button class="delete-row-btn" onclick="deleteFinanceEntry(${row.id})" title="Verwijderen" aria-label="Rij verwijderen">
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M10 11v6M14 11v6"/>
-                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-              </svg>
-            </button>
-          </td>
-        </tr>`;
-      }).join('');
-
-      const totalConv = totalBruto > 0 ? ((totalNetto / totalBruto) * 100).toFixed(1) : '0.0';
-      tfoot.innerHTML = `<tr>
-        <td colspan="2">Totaal <span style="font-weight:400;color:#9ca3af">(${data.length} ${data.length === 1 ? 'entry' : 'entries'})</span></td>
-        <td>${totalNetto}</td>
-        <td>${totalBruto}</td>
-        <td>${totalConv}%</td>
-        <td class="opbrengst-value">${fmtEuro(totalOpbrengst)}</td>
-        <td></td>
-      </tr>`;
-    }
-
-    // ── Init ──────────────────────────────────────────────────
-
-    (function init() {
-      if (localStorage.getItem('tsc_user')) showPortal();
-    })();
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+    });
   </script>
 </body>
 </html>

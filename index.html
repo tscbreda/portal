@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TSC Breda — Recruitment Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #29C4E8;
+      --accent-dark: #16a6c8;
+      --ink: #1a1a2e;
+      --muted: #6b7280;
+      --line: #e6eef2;
+      --derived-bg: #F0F9FC;
+      --raw-bg: #ffffff;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f7fafc;
+      color: var(--ink);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    .app-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .app-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .app-header p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* ─── TABS ───────────────────────────────────────────────── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 0 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 14px 18px;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+
+    .tab-btn.active {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ─── PANELS ─────────────────────────────────────────────── */
+    main { max-width: 1400px; margin: 0 auto; padding: 28px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel-intro {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ─── CHANNEL BLOCK ──────────────────────────────────────── */
+    .ch-block { margin-bottom: 40px; }
+
+    .ch-head { margin-bottom: 12px; }
+    .ch-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .ch-head p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ─── TABLE ──────────────────────────────────────────────── */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table.grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 100%;
+    }
+
+    table.grid th {
+      text-align: right;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--line);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+
+    table.grid th.th-raw { background: #fbfdfe; }
+    table.grid th.th-derived { background: var(--derived-bg); color: #4a7f8f; }
+    table.grid th.th-action { background: #fbfdfe; width: 36px; }
+    table.grid th:first-child { text-align: left; border-top-left-radius: 12px; }
+
+    table.grid td {
+      padding: 0;
+      border-bottom: 1px solid #f1f5f7;
+      white-space: nowrap;
+    }
+    table.grid tbody tr:last-child td { border-bottom: none; }
+    table.grid tbody tr:hover .td-raw { background: #f9fdff; }
+
+    .td-raw { background: var(--raw-bg); }
+    .td-derived {
+      background: var(--derived-bg);
+      text-align: right;
+      padding: 10px 12px;
+      color: #33586a;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .cell-input, .cell-select {
+      width: 100%;
+      min-width: 92px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: none;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .cell-input.txt { text-align: left; min-width: 108px; }
+    .cell-select { text-align: left; min-width: 130px; cursor: pointer; -webkit-appearance: none; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; padding-right: 26px; }
+    .cell-input:focus, .cell-select:focus {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background-color: #f4fdff;
+      border-radius: 4px;
+    }
+    .cell-input::placeholder { color: #c4ccd2; }
+
+    .star { color: var(--accent-dark); font-size: 9px; cursor: help; }
+
+    /* Threshold colours */
+    .v-green  { background: #e7f7ee !important; color: #1b7a44 !important; }
+    .v-yellow { background: #fdf6e3 !important; color: #9a6b00 !important; }
+    .v-red    { background: #fdecec !important; color: #c0392b !important; }
+
+    .td-action { text-align: center; }
+    .del-btn {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #d1d5db;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s, background 0.15s;
+      border-radius: 6px;
+    }
+    .del-btn:hover { color: #ef4444; background: #fef2f2; }
+
+    /* ─── ADD BUTTON ─────────────────────────────────────────── */
+    .add-btn {
+      margin-top: 12px;
+      appearance: none;
+      border: 1.5px dashed #bfe3ee;
+      background: #fff;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .add-btn:hover { background: var(--derived-bg); border-color: var(--accent); }
+
+    /* ─── SUMMARY ────────────────────────────────────────────── */
+    .summary {
+      margin-top: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .summary-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9aa7b0;
+      margin-bottom: 12px;
+    }
+    .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 96px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val {
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 0;
+      border-radius: 6px;
+    }
+    .stat.primary .stat-val { color: var(--accent-dark); font-weight: 700; }
+    .stat-val.v-green, .stat-val.v-yellow, .stat-val.v-red {
+      padding: 2px 8px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* ─── OVERZICHT ──────────────────────────────────────────── */
+    .ov-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    table.ov {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.ov th {
+      background: var(--derived-bg);
+      text-align: right;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4a7f8f;
+      padding: 13px 16px;
+      border-bottom: 1.5px solid var(--line);
+      white-space: nowrap;
+    }
+    table.ov th:first-child { text-align: left; }
+    table.ov td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #f1f5f7;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.ov td:first-child { text-align: left; font-weight: 600; }
+    table.ov tbody tr:last-child td { border-bottom: none; }
+    table.ov tbody tr:hover td { background: #f9fdff; }
+    .ov-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    @media (max-width: 640px) {
+      main { padding: 18px 14px; }
+      .app-header, .tabs { padding-left: 14px; padding-right: 14px; }
+      .tab-btn { padding: 12px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="logo-icon">Σ</div>
+    <div>
+      <h1>Recruitment Tracker</h1>
+      <p>The Sales Company Breda · funnel-metrics per wervingskanaal</p>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn" data-tab="live">Live</button>
+    <button class="tab-btn" data-tab="social">Social</button>
+    <button class="tab-btn" data-tab="indeed">Indeed</button>
+    <button class="tab-btn" data-tab="overzicht">Overzicht</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-live"></section>
+    <section class="panel" id="panel-social"></section>
+    <section class="panel" id="panel-indeed"></section>
+    <section class="panel" id="panel-overzicht"></section>
+  </main>
+
+  <script>
+    'use strict';
+
+    /* ════════════════════════════════════════════════════════════
+       CONFIG — drempels op één plek aanpasbaar
+       ════════════════════════════════════════════════════════════ */
+    const THRESHOLDS = {
+      indeedCostPerHire: { green: 125, red: 200 },   // €: <125 groen, 125-200 geel, >200 rood
+      indeedCostPerLead: { green: 25,  red: 50  },   // €: <25 groen, 25-50 geel, >50 rood
+      noShowRate:        { green: 0.30, red: 0.45 }  // %: <30% groen, 30-45% geel, >45% rood
+    };
+
+    /* ════════════════════════════════════════════════════════════
+       REKEN- EN FORMAT-HELPERS
+       ════════════════════════════════════════════════════════════ */
+    function n(row, key) {
+      const raw = row[key];
+      if (raw === '' || raw === undefined || raw === null) return 0;
+      const v = parseFloat(String(raw).replace(/\s/g, '').replace(',', '.'));
+      return isNaN(v) ? 0 : v;
+    }
+
+    // Deel-door-nul veilig: noemer 0 → null (toont later een streepje)
+    function divide(a, b) {
+      if (!isFinite(b) || b === 0) return null;
+      const r = a / b;
+      return isFinite(r) ? r : null;
+    }
+
+    function noShow(row) {
+      const a = n(row, 'afspraken');
+      return a === 0 ? null : 1 - n(row, 'shows') / a;
+    }
+
+    function fmtVal(v, fmt) {
+      if (v === null || v === undefined || Number.isNaN(v) || !isFinite(v)) return '–';
+      if (fmt === 'pct')   return (v * 100).toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+      if (fmt === 'euro')  return '€ ' + v.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (fmt === 'ratio') return v.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      if (fmt === 'int')   return Math.round(v).toLocaleString('nl-NL');
+      return String(v);
+    }
+
+    // Lager = beter bij alle drempels
+    function colorFor(v, thKey) {
+      const th = THRESHOLDS[thKey];
+      if (!th || v === null || v === undefined || Number.isNaN(v) || !isFinite(v)) return '';
+      if (v < th.green) return 'v-green';
+      if (v <= th.red)  return 'v-yellow';
+      return 'v-red';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function rid() {
+      return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function sumBy(rows, key) { return rows.reduce((a, r) => a + n(r, key), 0); }
+
+    /* ════════════════════════════════════════════════════════════
+       KANAAL-SCHEMA'S (ruwe + afgeleide kolommen + samenvatting)
+       ════════════════════════════════════════════════════════════ */
+    const LANES = ['Persona', 'Algemeen', 'Vestiging Breda'];
+
+    const CHANNELS = {
+      live: {
+        title: 'Live Recruitment (straat)',
+        subtitle: 'Eén weekregel voor het hele team',
+        summaryTitle: 'Samenvatting (alle weken)',
+        raw: [
+          { key: 'week',           label: 'Week', type: 'text' },
+          { key: 'aangesproken',   label: 'Aangesproken', type: 'number', tip: 'gebaseerd op schatting' },
+          { key: 'geinteresseerd', label: 'Geïnteresseerd', type: 'number' },
+          { key: 'nummers',        label: 'Nummers (leads)', type: 'number' },
+          { key: 'afspraken',      label: 'Afspraken', type: 'number' },
+          { key: 'shows',          label: 'Shows', type: 'number' },
+          { key: 'hires',          label: 'Hires', type: 'number' },
+          { key: 'actief30',       label: 'Actief na 30d', type: 'number' }
+        ],
+        derived: [
+          { label: 'Aanspreek→lead %', star: true, tip: 'gebaseerd op schatting', fmt: 'pct', compute: r => divide(n(r, 'nummers'), n(r, 'aangesproken')) },
+          { label: 'Interesse→lead %', fmt: 'pct', compute: r => divide(n(r, 'nummers'), n(r, 'geinteresseerd')) },
+          { label: 'Lead→afspraak %',  fmt: 'pct', compute: r => divide(n(r, 'afspraken'), n(r, 'nummers')) },
+          { label: 'No-showrate %',    fmt: 'pct', threshold: 'noShowRate', compute: noShow },
+          { label: 'Show→hire %',      fmt: 'pct', compute: r => divide(n(r, 'hires'), n(r, 'shows')) },
+          { label: 'Aanspreek→hire %', fmt: 'pct', compute: r => divide(n(r, 'hires'), n(r, 'aangesproken')) }
+        ],
+        summary(rows) {
+          const aang = sumBy(rows, 'aangesproken'), gein = sumBy(rows, 'geinteresseerd'),
+                leads = sumBy(rows, 'nummers'), afs = sumBy(rows, 'afspraken'),
+                shows = sumBy(rows, 'shows'), hires = sumBy(rows, 'hires'), act = sumBy(rows, 'actief30');
+          const ns = afs === 0 ? null : 1 - shows / afs;
+          return [
+            { label: 'Aangesproken', val: fmtVal(aang, 'int') },
+            { label: 'Geïnteresseerd', val: fmtVal(gein, 'int') },
+            { label: 'Leads', val: fmtVal(leads, 'int'), primary: true },
+            { label: 'Afspraken', val: fmtVal(afs, 'int') },
+            { label: 'Shows', val: fmtVal(shows, 'int') },
+            { label: 'Hires', val: fmtVal(hires, 'int'), primary: true },
+            { label: 'Actief na 30d', val: fmtVal(act, 'int') },
+            { label: 'No-showrate', val: fmtVal(ns, 'pct'), cls: colorFor(ns, 'noShowRate') },
+            { label: 'Aanspreek→hire', val: fmtVal(divide(hires, aang), 'pct') }
+          ];
+        }
+      },
+
+      instagram: {
+        title: 'Instagram', subtitle: 'DM-route',
+        summaryTitle: 'Samenvatting (alle weken)',
+        raw: dmRaw(), derived: dmDerived(),
+        summary: dmSummary
+      },
+
+      tiktok: {
+        title: 'TikTok', subtitle: 'DM-route',
+        summaryTitle: 'Samenvatting (alle weken)',
+        raw: dmRaw(), derived: dmDerived(),
+        summary: dmSummary
+      },
+
+      landingpage: {
+        title: 'Landingpage', subtitle: 'WhatsApp-route · verzamelbron (link-in-bio + Google organic). Hires niet aan één platform toewijzen.',
+        summaryTitle: 'Samenvatting (alle weken)',
+        raw: [
+          { key: 'week',         label: 'Week', type: 'text' },
+          { key: 'sessies',      label: 'Sessies / bezoekers', type: 'number' },
+          { key: 'waKliks',      label: 'WhatsApp-kliks', type: 'number' },
+          { key: 'waGesprekken', label: 'WhatsApp-gesprekken', type: 'number' },
+          { key: 'nummers',      label: 'Nummers (leads)', type: 'number' },
+          { key: 'afspraken',    label: 'Afspraken', type: 'number' },
+          { key: 'shows',        label: 'Shows', type: 'number' },
+          { key: 'hires',        label: 'Hires', type: 'number' },
+          { key: 'actief30',     label: 'Actief na 30d', type: 'number' }
+        ],
+        derived: [
+          { label: 'Bezoeker→WhatsApp %', fmt: 'pct', compute: r => divide(n(r, 'waKliks'), n(r, 'sessies')) },
+          { label: 'WhatsApp→lead %',     fmt: 'pct', compute: r => divide(n(r, 'nummers'), n(r, 'waGesprekken')) },
+          { label: 'Lead→afspraak %',     fmt: 'pct', compute: r => divide(n(r, 'afspraken'), n(r, 'nummers')) },
+          { label: 'No-showrate %',       fmt: 'pct', threshold: 'noShowRate', compute: noShow },
+          { label: 'Lead→hire %',         fmt: 'pct', compute: r => divide(n(r, 'hires'), n(r, 'nummers')) }
+        ],
+        summary(rows) {
+          const ses = sumBy(rows, 'sessies'), wag = sumBy(rows, 'waGesprekken'),
+                leads = sumBy(rows, 'nummers'), afs = sumBy(rows, 'afspraken'),
+                shows = sumBy(rows, 'shows'), hires = sumBy(rows, 'hires'), act = sumBy(rows, 'actief30');
+          const ns = afs === 0 ? null : 1 - shows / afs;
+          return [
+            { label: 'Sessies', val: fmtVal(ses, 'int') },
+            { label: 'WA-gesprekken', val: fmtVal(wag, 'int') },
+            { label: 'Leads', val: fmtVal(leads, 'int'), primary: true },
+            { label: 'Afspraken', val: fmtVal(afs, 'int') },
+            { label: 'Shows', val: fmtVal(shows, 'int') },
+            { label: 'Hires', val: fmtVal(hires, 'int'), primary: true },
+            { label: 'Actief na 30d', val: fmtVal(act, 'int') },
+            { label: 'No-showrate', val: fmtVal(ns, 'pct'), cls: colorFor(ns, 'noShowRate') },
+            { label: 'Lead→hire', val: fmtVal(divide(hires, leads), 'pct') }
+          ];
+        }
+      },
+
+      indeed: {
+        title: 'Indeed Breda',
+        subtitle: 'Per lane · een "lead" = een afgeronde sollicitatie (harde gebeurtenis, geen menselijk oordeel)',
+        summaryTitle: 'Breda-totaal (alle weken & lanes)',
+        raw: [
+          { key: 'week',          label: 'Week', type: 'text' },
+          { key: 'lane',          label: 'Lane', type: 'select', options: LANES },
+          { key: 'weergaven',     label: 'Weergaven', type: 'number' },
+          { key: 'kliks',         label: 'Kliks', type: 'number' },
+          { key: 'applyStarts',   label: 'Apply starts', type: 'number' },
+          { key: 'sollicitaties', label: 'Afgeronde soll. (leads)', type: 'number' },
+          { key: 'gekwalificeerd',label: 'Gekwalificeerd', type: 'number' },
+          { key: 'afspraken',     label: 'Afspraken', type: 'number' },
+          { key: 'shows',         label: 'Shows', type: 'number' },
+          { key: 'hires',         label: 'Hires', type: 'number' },
+          { key: 'actief30',      label: 'Actief na 30d', type: 'number' },
+          { key: 'budget',        label: 'Budget besteed €', type: 'number' }
+        ],
+        derived: [
+          { label: 'CTR %',              fmt: 'pct',  compute: r => divide(n(r, 'kliks'), n(r, 'weergaven')) },
+          { label: 'Klik→sollicitatie %',fmt: 'pct',  compute: r => divide(n(r, 'sollicitaties'), n(r, 'kliks')) },
+          { label: 'CPC €',              fmt: 'euro', compute: r => divide(n(r, 'budget'), n(r, 'kliks')) },
+          { label: 'Cost-per-lead €',    fmt: 'euro', threshold: 'indeedCostPerLead', compute: r => divide(n(r, 'budget'), n(r, 'sollicitaties')) },
+          { label: 'Cost-per-hire €',    fmt: 'euro', threshold: 'indeedCostPerHire', compute: r => divide(n(r, 'budget'), n(r, 'hires')) },
+          { label: 'Sollicitatie→hire %',fmt: 'pct',  compute: r => divide(n(r, 'hires'), n(r, 'sollicitaties')) },
+          { label: 'No-showrate %',      fmt: 'pct',  threshold: 'noShowRate', compute: noShow }
+        ],
+        summary(rows) {
+          const budget = sumBy(rows, 'budget'), leads = sumBy(rows, 'sollicitaties'),
+                hires = sumBy(rows, 'hires'), act = sumBy(rows, 'actief30'),
+                afs = sumBy(rows, 'afspraken'), shows = sumBy(rows, 'shows');
+          const cpl = divide(budget, leads), cph = divide(budget, hires);
+          const ns = afs === 0 ? null : 1 - shows / afs;
+          return [
+            { label: 'Budget besteed', val: fmtVal(budget, 'euro'), primary: true },
+            { label: 'Sollicitaties (leads)', val: fmtVal(leads, 'int'), primary: true },
+            { label: 'Hires', val: fmtVal(hires, 'int'), primary: true },
+            { label: 'Actief na 30d', val: fmtVal(act, 'int') },
+            { label: 'Cost-per-lead', val: fmtVal(cpl, 'euro'), cls: colorFor(cpl, 'indeedCostPerLead') },
+            { label: 'Cost-per-hire', val: fmtVal(cph, 'euro'), cls: colorFor(cph, 'indeedCostPerHire') },
+            { label: 'No-showrate', val: fmtVal(ns, 'pct'), cls: colorFor(ns, 'noShowRate') }
+          ];
+        }
+      }
+    };
+
+    // Instagram & TikTok delen exact hetzelfde schema
+    function dmRaw() {
+      return [
+        { key: 'week',           label: 'Week', type: 'text' },
+        { key: 'posts',          label: 'Posts geplaatst', type: 'number' },
+        { key: 'bereik',         label: 'Bereik / views', type: 'number' },
+        { key: 'profielbezoeken',label: 'Profielbezoeken', type: 'number' },
+        { key: 'dmGesprekken',   label: 'DM-gesprekken', type: 'number' },
+        { key: 'nummers',        label: 'Nummers (leads)', type: 'number' },
+        { key: 'afspraken',      label: 'Afspraken', type: 'number' },
+        { key: 'shows',          label: 'Shows', type: 'number' },
+        { key: 'hires',          label: 'Hires', type: 'number' },
+        { key: 'actief30',       label: 'Actief na 30d', type: 'number' }
+      ];
+    }
+    function dmDerived() {
+      return [
+        { label: 'Leads per post',  fmt: 'ratio', compute: r => divide(n(r, 'nummers'), n(r, 'posts')) },
+        { label: 'Bereik→lead %',   fmt: 'pct',   compute: r => divide(n(r, 'nummers'), n(r, 'bereik')) },
+        { label: 'Lead→afspraak %', fmt: 'pct',   compute: r => divide(n(r, 'afspraken'), n(r, 'nummers')) },
+        { label: 'No-showrate %',   fmt: 'pct',   threshold: 'noShowRate', compute: noShow },
+        { label: 'Lead→hire %',     fmt: 'pct',   compute: r => divide(n(r, 'hires'), n(r, 'nummers')) }
+      ];
+    }
+    function dmSummary(rows) {
+      const posts = sumBy(rows, 'posts'), bereik = sumBy(rows, 'bereik'),
+            leads = sumBy(rows, 'nummers'), afs = sumBy(rows, 'afspraken'),
+            shows = sumBy(rows, 'shows'), hires = sumBy(rows, 'hires'), act = sumBy(rows, 'actief30');
+      const ns = afs === 0 ? null : 1 - shows / afs;
+      return [
+        { label: 'Posts', val: fmtVal(posts, 'int') },
+        { label: 'Bereik', val: fmtVal(bereik, 'int') },
+        { label: 'Leads', val: fmtVal(leads, 'int'), primary: true },
+        { label: 'Afspraken', val: fmtVal(afs, 'int') },
+        { label: 'Shows', val: fmtVal(shows, 'int') },
+        { label: 'Hires', val: fmtVal(hires, 'int'), primary: true },
+        { label: 'Actief na 30d', val: fmtVal(act, 'int') },
+        { label: 'No-showrate', val: fmtVal(ns, 'pct'), cls: colorFor(ns, 'noShowRate') },
+        { label: 'Lead→hire', val: fmtVal(divide(hires, leads), 'pct') }
+      ];
+    }
+
+    function emptyRow(chKey) {
+      const o = { id: rid() };
+      CHANNELS[chKey].raw.forEach(c => { o[c.key] = c.type === 'select' ? c.options[0] : ''; });
+      return o;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       STORAGE — enige module die localStorage aanraakt.
+       Later te vervangen door Supabase-calls; rest van de code
+       praat uitsluitend via storage.load/save/get/set.
+       ════════════════════════════════════════════════════════════ */
+    const STORAGE_KEY = 'tsc-tracker-breda';
+    const storage = (function () {
+      let cache = {};
+
+      function readRaw() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || null; }
+        catch (e) { return null; }
+      }
+      function writeRaw() { localStorage.setItem(STORAGE_KEY, JSON.stringify(cache)); }
+
+      function load() {
+        const stored = readRaw();
+        cache = {};
+        Object.keys(CHANNELS).forEach(k => {
+          let rows = (stored && Array.isArray(stored[k])) ? stored[k] : null;
+          if (!rows || rows.length === 0) rows = [emptyRow(k)];
+          rows.forEach(r => { if (r.id === undefined || r.id === null) r.id = rid(); });
+          cache[k] = rows;
+        });
+        writeRaw();
+        return cache;
+      }
+      function save() { writeRaw(); }
+      function get(ch) { return cache[ch] || []; }
+      function set(ch, rows) { cache[ch] = rows; writeRaw(); }
+
+      return { load, save, get, set };
+    })();
+
+    /* ════════════════════════════════════════════════════════════
+       RENDER
+       ════════════════════════════════════════════════════════════ */
+    const TRASH_SVG = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+    function rowHTML(chKey, row) {
+      const ch = CHANNELS[chKey];
+      let tds = '';
+      ch.raw.forEach(c => {
+        if (c.type === 'select') {
+          const opts = c.options.map(o => `<option${o === row[c.key] ? ' selected' : ''}>${esc(o)}</option>`).join('');
+          tds += `<td class="td-raw"><select class="cell-select" data-ch="${chKey}" data-id="${row.id}" data-col="${c.key}">${opts}</select></td>`;
+        } else {
+          const cls = c.type === 'number' ? 'cell-input' : 'cell-input txt';
+          const ph = c.type === 'text' ? ' placeholder="2026-W31"' : '';
+          const im = c.type === 'number' ? ' inputmode="decimal"' : '';
+          tds += `<td class="td-raw"><input class="${cls}" type="text"${im}${ph} data-ch="${chKey}" data-id="${row.id}" data-col="${c.key}" value="${esc(row[c.key] ?? '')}"></td>`;
+        }
+      });
+      ch.derived.forEach((d, i) => {
+        const v = d.compute(row);
+        const cls = d.threshold ? colorFor(v, d.threshold) : '';
+        tds += `<td class="td-derived ${cls}" data-derived="${i}">${fmtVal(v, d.fmt)}</td>`;
+      });
+      tds += `<td class="td-raw td-action"><button class="del-btn" title="Weekregel verwijderen" data-ch="${chKey}" data-id="${row.id}">${TRASH_SVG}</button></td>`;
+      return `<tr>${tds}</tr>`;
+    }
+
+    function tableHTML(chKey) {
+      const ch = CHANNELS[chKey];
+      let head = '<tr>';
+      ch.raw.forEach(c => {
+        const tip = c.tip ? ` title="${esc(c.tip)}"` : '';
+        head += `<th class="th-raw"${tip}>${esc(c.label)}</th>`;
+      });
+      ch.derived.forEach(d => {
+        const tip = d.tip ? ` title="${esc(d.tip)}"` : '';
+        head += `<th class="th-derived"${tip}>${esc(d.label)}${d.star ? ' <span class="star">★</span>' : ''}</th>`;
+      });
+      head += '<th class="th-action"></th></tr>';
+
+      const body = storage.get(chKey).map(r => rowHTML(chKey, r)).join('');
+      return `<div class="table-scroll"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    function channelBlockHTML(chKey) {
+      const ch = CHANNELS[chKey];
+      return `<div class="ch-block" id="block-${chKey}">
+        <div class="ch-head"><h2>${esc(ch.title)}</h2>${ch.subtitle ? `<p>${esc(ch.subtitle)}</p>` : ''}</div>
+        ${tableHTML(chKey)}
+        <button class="add-btn" data-ch="${chKey}">+ Nieuwe week</button>
+        <div class="summary" id="sum-${chKey}"></div>
+      </div>`;
+    }
+
+    function renderSummary(chKey) {
+      const el = document.getElementById('sum-' + chKey);
+      if (!el) return;
+      const ch = CHANNELS[chKey];
+      const items = ch.summary(storage.get(chKey));
+      el.innerHTML = `<div class="summary-title">${esc(ch.summaryTitle || 'Samenvatting')}</div>`
+        + '<div class="summary-grid">'
+        + items.map(it => `<div class="stat ${it.primary ? 'primary' : ''}">
+            <span class="stat-label">${esc(it.label)}</span>
+            <span class="stat-val ${it.cls || ''}">${it.val}</span>
+          </div>`).join('')
+        + '</div>';
+    }
+
+    function updateDerivedInRow(tr, chKey, row) {
+      const ch = CHANNELS[chKey];
+      tr.querySelectorAll('[data-derived]').forEach((cell, i) => {
+        const d = ch.derived[i];
+        const v = d.compute(row);
+        cell.textContent = fmtVal(v, d.fmt);
+        cell.className = 'td-derived ' + (d.threshold ? colorFor(v, d.threshold) : '');
+      });
+    }
+
+    function rerenderChannel(chKey) {
+      const block = document.getElementById('block-' + chKey);
+      if (!block) return;
+      block.outerHTML = channelBlockHTML(chKey);
+      renderSummary(chKey);
+    }
+
+    function renderOverzicht() {
+      const config = [
+        { key: 'live',        label: 'Live',        leadKey: 'nummers' },
+        { key: 'instagram',   label: 'Instagram',   leadKey: 'nummers' },
+        { key: 'tiktok',      label: 'TikTok',      leadKey: 'nummers' },
+        { key: 'landingpage', label: 'Landingpage', leadKey: 'nummers' },
+        { key: 'indeed',      label: 'Indeed',      leadKey: 'sollicitaties' }
+      ];
+      let rowsHTML = '';
+      config.forEach(c => {
+        const rows = storage.get(c.key);
+        const leads = sumBy(rows, c.leadKey);
+        const hires = sumBy(rows, 'hires');
+        const act = sumBy(rows, 'actief30');
+        const afs = sumBy(rows, 'afspraken');
+        const shows = sumBy(rows, 'shows');
+        const ns = afs === 0 ? null : 1 - shows / afs;
+        const cph = c.key === 'indeed' ? divide(sumBy(rows, 'budget'), hires) : null;
+        const cphCell = c.key === 'indeed'
+          ? `<td class="${colorFor(cph, 'indeedCostPerHire')}">${fmtVal(cph, 'euro')}</td>`
+          : `<td>–</td>`;
+        rowsHTML += `<tr>
+          <td>${esc(c.label)}</td>
+          <td>${fmtVal(leads, 'int')}</td>
+          <td>${fmtVal(hires, 'int')}</td>
+          <td>${fmtVal(act, 'int')}</td>
+          <td class="${colorFor(ns, 'noShowRate')}">${fmtVal(ns, 'pct')}</td>
+          ${cphCell}
+        </tr>`;
+      });
+
+      document.getElementById('panel-overzicht').innerHTML = `
+        <div class="ch-head"><h2>Overzicht</h2><p>Kerncijfers van alle kanalen naast elkaar — hierop valt de beslissing waar meer op ingezet wordt.</p></div>
+        <div class="ov-table-wrap">
+          <table class="ov">
+            <thead><tr>
+              <th>Kanaal</th><th>Totaal leads</th><th>Totaal hires</th>
+              <th>Actief na 30d</th><th>Gem. no-showrate</th><th>Cost-per-hire €</th>
+            </tr></thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+        </div>
+        <p class="ov-note">Cost-per-hire is alleen gevuld voor Indeed (enige kanaal met euro's). Kleuring volgt dezelfde drempels als de kanaaltabellen.</p>`;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       EVENTS
+       ════════════════════════════════════════════════════════════ */
+    function onCellChange(el) {
+      const ch = el.dataset.ch, id = el.dataset.id, col = el.dataset.col;
+      const rows = storage.get(ch);
+      const row = rows.find(r => String(r.id) === String(id));
+      if (!row) return;
+      row[col] = el.value;
+      storage.set(ch, rows);
+      const tr = el.closest('tr');
+      if (tr) updateDerivedInRow(tr, ch, row);
+      renderSummary(ch);
+    }
+
+    function focusBelow(el) {
+      const ch = el.dataset.ch, col = el.dataset.col;
+      const inputs = [...document.querySelectorAll(`.cell-input[data-ch="${ch}"][data-col="${col}"]`)];
+      const i = inputs.indexOf(el);
+      if (i > -1 && i < inputs.length - 1) {
+        inputs[i + 1].focus();
+        inputs[i + 1].select();
+      }
+    }
+
+    function addWeek(chKey) {
+      const rows = storage.get(chKey);
+      rows.unshift(emptyRow(chKey));   // nieuwe lege regel bovenaan
+      storage.set(chKey, rows);
+      rerenderChannel(chKey);
+      const first = document.querySelector(`#block-${chKey} tbody tr:first-child .cell-input`);
+      if (first) first.focus();
+    }
+
+    function delRow(chKey, id) {
+      if (!confirm('Deze weekregel verwijderen?')) return;
+      let rows = storage.get(chKey).filter(r => String(r.id) !== String(id));
+      if (rows.length === 0) rows = [emptyRow(chKey)];
+      storage.set(chKey, rows);
+      rerenderChannel(chKey);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+      if (tab === 'overzicht') renderOverzicht();
+    }
+
+    document.addEventListener('input', e => {
+      if (e.target.classList.contains('cell-input')) onCellChange(e.target);
+    });
+    document.addEventListener('change', e => {
+      if (e.target.classList.contains('cell-select')) onCellChange(e.target);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.target.classList.contains('cell-input') && e.key === 'Enter') {
+        e.preventDefault();
+        focusBelow(e.target);
+      }
+    });
+    document.addEventListener('click', e => {
+      const add = e.target.closest('.add-btn');
+      if (add) { addWeek(add.dataset.ch); return; }
+      const del = e.target.closest('.del-btn');
+      if (del) { delRow(del.dataset.ch, del.dataset.id); return; }
+      const tab = e.target.closest('.tab-btn');
+      if (tab) { switchTab(tab.dataset.tab); return; }
+    });
+
+    /* ════════════════════════════════════════════════════════════
+       INIT
+       ════════════════════════════════════════════════════════════ */
+    (function init() {
+      storage.load();
+
+      document.getElementById('panel-live').innerHTML = channelBlockHTML('live');
+      document.getElementById('panel-social').innerHTML =
+        '<div class="panel-intro">Drie losse funnels onder elkaar. Vul per week in per platform.</div>'
+        + channelBlockHTML('instagram')
+        + channelBlockHTML('tiktok')
+        + channelBlockHTML('landingpage');
+      document.getElementById('panel-indeed').innerHTML = channelBlockHTML('indeed');
+
+      ['live', 'instagram', 'tiktok', 'landingpage', 'indeed'].forEach(renderSummary);
+
+      switchTab('live');
+    })();
+  </script>
+</body>
+</html>
